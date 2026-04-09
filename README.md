@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # myapp
 
 
@@ -91,3 +92,22 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+=======
+# volumes:
+#      - .:/app
+#      - /app/node_modules
+это docker-compose пересобирает папку app./ и удаляет node_modules и чтобы он остался 
+| С volume (`.:/app`)                 | Без volume                           |
+| ----------------------------------- | ------------------------------------ |
+| Можно менять код на лету            | Изменения не видны, нужна пересборка |
+| Dev-friendly (hot reload)           | Только для prod или тестов           |
+| node_modules нужно отдельным volume | Все зависимости внутри образа        |
+Аналогия
+
+Представь:
+
+Контейнер = «виртуальная машина»
+Volume = «ссылка» на папку на твоём компьютере
+
+Изменяешь файлы на компьютере → контейнер видит их сразу, как будто они у него внутри.
+>>>>>>> 2c84396 (First commit)
