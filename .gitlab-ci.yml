@@ -1,20 +1,20 @@
 stages:
-  build
-  test
-  deploy
+  - build
+  - test
+  - deploy
 
-  build:
+build:
   stage: build
   script:
     - docker-compose build
-  test:
+test:
   stage: test
-    script:
+  script:
       - docker-compose up -d
       - sleep 10
       - docker-compose exec app npm test
       - docker-compose down
-  deploy:
+deploy:
   stage: deploy
   script:
     - echo "Deploying to production server..."
