@@ -6,6 +6,7 @@ stages:
 build:
   stage: build
   script:
+<<<<<<< HEAD
     - docker-compose build
 test:
   stage: test
@@ -14,6 +15,16 @@ test:
       - sleep 10
       - docker-compose exec app npm test
       - docker-compose down
+=======
+    - docker compose build
+test:
+  stage: test
+  script:
+      - docker compose up -d
+      - sleep 10
+      - docker compose exec app npm test
+      - docker compose down
+>>>>>>> 0fcf821 (FIX GitlabCI)
 deploy:
   stage: deploy
   script:
