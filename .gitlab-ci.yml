@@ -1,3 +1,11 @@
+image: docker:latest
+services:
+  - docker:dind
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: "/certs"
+
 stages:
   - build
   - test
@@ -6,30 +14,24 @@ stages:
 build:
   stage: build
   script:
-<<<<<<< HEAD
-    - docker-compose build
-test:
-  stage: test
-  script:
-      - docker-compose up -d
-      - sleep 10
-      - docker-compose exec app npm test
-      - docker-compose down
-=======
     - docker compose build
 test:
   stage: test
   script:
+    - echo "POSTGRES_DB=$POSTGRES_DB" >> .env
+    - echo "POSTGRES_USER=$POSTGRES_USER" >> .env
+    - echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" >> .env
+    - echo "DATABASE_URL=$DATABASE_URL" >> .env
+
       - docker compose up -d
       - sleep 10
-      - docker compose exec app npm test
-      - docker compose down
->>>>>>> 0fcf821 (FIX GitlabCI)
+      - docker compose app npm test
+      - docker compose  down
 deploy:
   stage: deploy
   script:
     - echo "Deploying to production server..."
     # Add your deployment commands here, e.g., SSH into the server and pull the latest code
-    - ssh user@production-server "cd /path/to/app && git pull && docker-compose up -d"
+    - ssh user@production-server "cd /path/to/app && git pull && docker compose up -d"
 
     
