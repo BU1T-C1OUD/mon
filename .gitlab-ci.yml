@@ -14,7 +14,7 @@ stages:
 build:
   stage: build
   script:
-  - docker compose build
+    - docker compose build
 test:
   stage: test
   script:
@@ -23,10 +23,10 @@ test:
     - echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" >> .env
     - echo "DATABASE_URL=$DATABASE_URL" >> .env
 
-    - docker compose up -d
-    - sleep 10
-    - docker compose exec app npm test
-    - docker compose  down
+      - docker compose up -d
+      - sleep 10
+      - docker compose exec app npm test
+      - docker compose  down
 deploy:
   stage: deploy
   script:
