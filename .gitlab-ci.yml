@@ -25,7 +25,7 @@ test:
 
     - docker compose up -d
     - sleep 10
-    - docker compose app npm test
+    - docker compose exec app npm test
     - docker compose  down
 deploy:
   stage: deploy
