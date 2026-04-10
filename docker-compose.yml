@@ -1,8 +1,18 @@
 services:
   app:
+    environment:
+      - POSTGRES_DB=${mydb}
+      - POSTGRES_USER=${user}
+      - POSTGRES_PASSWORD=${password}
+      - DB_HOST=${db}
+      - PORT=${3000}
+      - APP_NAME=${DevOps}
+      - NODE_ENV=${development}
+
     build: .
     ports:
       - "3000:3000"
+    command : npm start
     volumes:
       - .:/app
       - /app/node_modules
