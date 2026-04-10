@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node src/index.js",
-    "test": "node index.js & sleep 3 && kill $!"
+    "test": "node src/index.js & sleep 3 && kill $!"
   },
   "dependencies": {
     "express": "^4.18.2",
