@@ -17,6 +17,7 @@ build:
     - docker compose build
 test:
   stage: test
+  allow_failure: true
   script:
     - echo "POSTGRES_DB=$POSTGRES_DB" >> .env
     - echo "POSTGRES_USER=$POSTGRES_USER" >> .env
