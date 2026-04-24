@@ -8,13 +8,22 @@ variables:
 
 stages:
   - build
+  - lint
   - test
+# Убрать если деплой не нужен
 #  - deploy
 
 build:
   stage: build
   script:
     - docker compose build
+
+lint:
+  stage: lint
+  image: python:3.11
+  script:
+    - pip install ansible-lint
+    - ansible-lint ansible/deploy.yml
 test:
   stage: test
   allow_failure: true
@@ -24,6 +33,23 @@ test:
     - docker compose ps
     - docker compose exec -T app npm test || true
     - docker compose  down
+
+
+
+deploy:
+  stage: deploy
+  image: ubuntu:22.04
+
+  before_script:
+    - apt update && apt install -y ansible openssh-client rsync
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H SERVER_IP >> ~/.ssh/known_hosts
+
+  script:
+    - cd ansible
+    - ansible-playbook -i inventory.ini deploy.yml
 #deploy:
 #  stage: deploy
 #  script:

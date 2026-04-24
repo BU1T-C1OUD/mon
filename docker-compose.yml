@@ -1,5 +1,6 @@
 services:
   app:
+  # Переменные окружения для GitlabCI, значения берет из variables GITLAB CI
     environment:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
@@ -22,6 +23,7 @@ services:
     image: postgres:16-alpine
     volumes:
       - db_data:/var/lib/postgresql/data
+# Если нужно передать переменные окружения, рассмотрите использование env_file, если деплой не через GitlabCI, а локально 
 #    env_file:
 #      - .env
     ports:

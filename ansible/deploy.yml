@@ -1,0 +1,44 @@
+- name: Deploy Docker App
+  hosts: test
+  become: true
+
+  vars:
+    app_dir: /opt/myapp
+
+  tasks:
+
+    - name: Install required packages
+      apt:
+        update_cache: yes
+        name:
+          - docker.io
+          - docker-compose
+        state: present
+
+    - name: Enable Docker service
+      systemd:
+        name: docker
+        enabled: yes
+        state: started
+
+    - name: Create app directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+
+    - name: Copy project to server
+      synchronize:
+        src: ../
+        dest: "{{ app_dir }}"
+        delete: yes
+
+    - name: Stop old containers
+      command: docker-compose down
+      args:
+        chdir: "{{ app_dir }}"
+      ignore_errors: yes
+
+    - name: Build and start containers
+      command: docker-compose up -d --build
+      args:
+        chdir: "{{ app_dir }}"
