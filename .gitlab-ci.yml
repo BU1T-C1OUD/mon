@@ -11,7 +11,7 @@ stages:
   - lint
   - test
 # Убрать если деплой не нужен
-#  - deploy
+  - deploy
 
 build:
   stage: build
