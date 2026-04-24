@@ -2,6 +2,9 @@
   hosts: test
   become: true
 
+  collections:
+    - ansible.posix
+    
   vars:
     app_dir: /opt/myapp
 
