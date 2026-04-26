@@ -1,47 +1,47 @@
 - name: Deploy Docker App
   hosts: test
   become: true
-
-  collections:
-    - ansible.posix
-    
+  
   vars:
     app_dir: /opt/myapp
 
   tasks:
 
     - name: Install required packages
-      apt:
-        update_cache: yes
+      ansible.builtin.apt:
+        update_cache: true
         name:
           - docker.io
           - docker-compose
         state: present
 
     - name: Enable Docker service
-      systemd:
+      ansible.builtin.systemd:
         name: docker
-        enabled: yes
+        enabled: true
         state: started
 
     - name: Create app directory
-      file:
+      ansible.builtin.file:
         path: "{{ app_dir }}"
         state: directory
+        mode: "0755"
 
     - name: Copy project to server
-      synchronize:
+      ansible.posix.synchronize:
         src: ../
         dest: "{{ app_dir }}"
-        delete: yes
+        delete: true
 
     - name: Stop old containers
-      command: docker-compose down
+      ansible.builtin.command: docker-compose down
       args:
         chdir: "{{ app_dir }}"
-      ignore_errors: yes
+      failed_when: false
+      changed_when: false
 
     - name: Build and start containers
-      command: docker-compose up -d --build
+      ansible.builtin.command: docker-compose up -d --build
       args:
         chdir: "{{ app_dir }}"
+      changed_when: true
