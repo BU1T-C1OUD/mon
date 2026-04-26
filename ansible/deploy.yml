@@ -1,7 +1,7 @@
 - name: Deploy Docker App
   hosts: test
   become: true
-  
+
   vars:
     app_dir: /opt/myapp
 

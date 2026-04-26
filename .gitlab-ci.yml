@@ -17,6 +17,12 @@ build:
   stage: build
   script:
     - docker compose build
+  rules:
+    - changes:
+        - docker-compose.yml
+        - Dockerfile
+        - .dockerignore
+        - package.json
 
 lint:
   stage: lint
